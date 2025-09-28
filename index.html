@@ -1,0 +1,210 @@
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Career & Course Guidance — AI Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#000;
+      --card:#0b0b0d;
+      --muted:#9aa0a6;
+      --accent:#8a2be2;
+      --accent-2:#6f42c1;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(120deg,#020204 0%, #05040b 30%, #02020a 100%);
+      color:#e8eef8;overflow-y:auto;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+
+    .bg-animated{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 10% 20%, rgba(138,43,226,0.08), transparent 8%),radial-gradient(circle at 85% 70%, rgba(0,204,255,0.04), transparent 12%),radial-gradient(circle at 60% 20%, rgba(255,0,128,0.03), transparent 10%);filter:blur(40px);animation:moveBg 18s linear infinite;pointer-events:none;}
+    @keyframes moveBg{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-8%) scale(1.05)}100%{transform:translateY(0) scale(1)}}
+
+    .inner-lines{position:fixed;inset:0;z-index:-1;opacity:0.12;pointer-events:none;background-image:linear-gradient(90deg, rgba(111,66,193,0.06) 1px, transparent 1px),linear-gradient(180deg, rgba(0,0,0,0.06) 1px, transparent 1px);background-size:80px 80px,40px 40px;animation:shift 12s linear infinite;}
+    @keyframes shift{from{background-position:0 0,0 0}to{background-position:200px 0,100px 100px}}
+
+    .container{max-width:1100px;margin:40px auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+    nav{display:flex;gap:12px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px}
+    nav a.active,nav a:hover{color:#fff;background:linear-gradient(90deg,rgba(138,43,226,0.12),rgba(111,66,193,0.08))}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;margin-top:26px}
+    .card{background:linear-gradient(180deg,var(--glass),var(--glass-2));border-radius:14px;padding:18px;box-shadow:0 6px 30px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.03)}
+
+    .hero-left h1{font-size:28px;margin:0 0 6px 0}
+    .tag{color:var(--muted);font-size:14px;margin-bottom:10px}
+    .lead{color:#dfe9ff;line-height:1.5}
+
+    form .row{display:flex;gap:8px;align-items:center}
+    .marks-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type=number], select, input[type=text]{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#fff;outline:none}
+    select option{color:#000;} /* makes dropdown options visible */
+
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;font-weight:600;cursor:pointer}
+    .muted-box{background:rgba(255,255,255,0.02);padding:10px;border-radius:10px;color:var(--muted)}
+
+    .results{margin-top:12px}
+    .chip{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(138,43,226,0.12);color:#fff;margin-right:8px}
+
+    .courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+    .course{padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .course h4{margin:0 0 6px 0}
+    .course p{margin:0;font-size:13px;color:var(--muted)}
+
+    footer{margin-top:32px;text-align:center;color:var(--muted);font-size:13px}
+
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.container{padding:12px}.logo .icon{width:44px;height:44px}}
+    .rainbow-text{background:linear-gradient(90deg,#9b5cff,#6ec1ff,#ff7ab6);-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 6s linear infinite}
+    @keyframes hue{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+    input:focus,select:focus{box-shadow:0 0 0 4px rgba(138,43,226,0.08);border-color:rgba(138,43,226,0.6)}
+    #marksWrapper{display:none;margin-top:12px}
+  </style>
+</head>
+<body>
+  <div class="bg-animated"></div>
+  <div class="inner-lines"></div>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="icon">CG</div>
+        <div>
+          <div style="font-weight:700">CareerGuide — AI</div>
+          <div style="font-size:12px;color:var(--muted)">Personalized course & career recommendations</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#home" class="active" data-link>Home</a>
+        <a href="#assess" data-link>Assessment</a>
+        <a href="#courses" data-link>Courses</a>
+        <a href="#recommend" data-link>Recommend</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section class="hero-left card">
+        <div class="tag">AI + personalised assessment</div>
+        <h1><span class="rainbow-text">Find the best courses & career for you</span></h1>
+        <p class="lead">Supports Science, Commerce, Arts, and Bio groups! Select your stream, type your interest, and then enter your marks for tailored recommendations.</p>
+        <div class="results" id="resultsBox" aria-live="polite"></div>
+      </section>
+
+      <aside class="card">
+        <h3 style="margin:0 0 8px 0">Assessment</h3>
+        <form id="assessForm">
+          <label>Stream</label>
+          <select id="stream">
+            <option value="none">Select stream</option>
+            <option value="science">Science (Maths/Physics/CS)</option>
+            <option value="commerce">Commerce (Economics/Business)</option>
+            <option value="arts">Arts (History/English/Political Science)</option>
+            <option value="bio">Biology (Biology/Chemistry/Physics)</option>
+          </select>
+
+          <div style="margin-top:12px">
+            <label>Type your Interest</label>
+            <input type="text" id="interest" placeholder="e.g. Cybersecurity, Animation, Entrepreneurship">
+          </div>
+
+          <div id="marksWrapper">
+            <h4 style="margin:12px 0 6px 0">Enter your Marks</h4>
+            <div id="marksSection" class="marks-grid"></div>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+            <button class="btn" type="submit">Get Recommendations</button>
+            <button class="btn" type="button" id="aiBtn" style="background:transparent;border:1px solid rgba(138,43,226,0.18);">Use AI (placeholder)</button>
+          </div>
+        </form>
+      </aside>
+    </main>
+
+    <footer>Built with ❤️ — Stream-wise Career Guidance Prototype</footer>
+  </div>
+
+  <script>
+    const subjectSets = {
+      science:[{id:'math',label:'Mathematics'},{id:'physics',label:'Physics'},{id:'cs',label:'Computer Science'}],
+      commerce:[{id:'economics',label:'Economics'},{id:'business',label:'Business Studies'},{id:'accounts',label:'Accounts'}],
+      arts:[{id:'english',label:'English'},{id:'history',label:'History'},{id:'political',label:'Political Science'}],
+      bio:[{id:'biology',label:'Biology'},{id:'chemistry',label:'Chemistry'},{id:'physics',label:'Physics'}]
+    };
+
+    const streamRecommendations = {
+      science:["Engineering (CSE, ECE, Mechanical)","B.Sc. in Physics/Maths/CS","Integrated MSc","Data Science courses"],
+      commerce:["B.Com","Chartered Accountant (CA)","Company Secretary (CS)","MBA"],
+      arts:["BA in History/English/Political Science","UPSC/IAS preparation","Design/Media Studies","Law (LLB)"],
+      bio:["MBBS","BDS (Dentistry)","B.Sc. Nursing","B.Sc. Biotechnology","Pharmacy"]
+    };
+
+    function renderMarksInputs(stream){
+      const wrapper=document.getElementById('marksWrapper');
+      const container=document.getElementById('marksSection');
+      container.innerHTML='';
+      if(stream!=='none'){
+        subjectSets[stream].forEach(sub=>{
+          const div=document.createElement('div');
+          div.innerHTML=`<label>${sub.label}</label><input type="number" min="0" max="100" id="${sub.id}" placeholder="e.g. 75">`;
+          container.appendChild(div);
+        });
+        wrapper.style.display='block';
+      }else{
+        wrapper.style.display='none';
+      }
+    }
+
+    document.getElementById('stream').addEventListener('change',e=>{
+      renderMarksInputs(e.target.value);
+    });
+
+    function recommendFromMarks(marks, interest){
+      const scores={software:(marks.math||0)+(marks.cs||0),data:(marks.math||0)+(marks.physics||0)+(marks.cs||0),design:(marks.english||0)+(marks.history||0),business:(marks.economics||0)+(marks.business||0),research:(marks.biology||0)+(marks.chemistry||0)+(marks.physics||0)};
+      if(interest && interest.trim()!==''){scores[interest.toLowerCase()]=(scores[interest.toLowerCase()]||0)+12;}
+      return Object.entries(scores).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+    }
+
+    function showRecommendations(areas, stream, userInterest){
+      const results=document.getElementById('resultsBox');
+      results.innerHTML='';
+      const topArea=areas[0]||"General";
+
+      let html=`<div><strong>Top Fit:</strong> ${topArea.toUpperCase()}</div>`;
+      if(userInterest){
+        html+=`<div><strong>Your Interest:</strong> ${userInterest}</div>`;
+      }
+      if(streamRecommendations[stream]){
+        html+=`<div style="margin-top:8px"><strong>Suggested Courses for ${stream.toUpperCase()}:</strong><ul>`;
+        streamRecommendations[stream].forEach(c=>{html+=`<li>${c}</li>`});
+        html+='</ul></div>';
+      }
+      results.innerHTML=html;
+    }
+
+    document.getElementById('assessForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const stream=document.getElementById('stream').value;
+      if(stream==='none'){
+        alert('Please select a stream first');return;
+      }
+      const marks={};subjectSets[stream].forEach(s=>{marks[s.id]=Number(document.getElementById(s.id).value)||0});
+      const interest=document.getElementById('interest').value;
+      const areas=recommendFromMarks(marks,interest);
+      showRecommendations(areas,stream,interest);
+    });
+  </script>
+</body>
+</html>
